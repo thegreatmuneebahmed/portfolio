@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { person } from "../data/profile";
-import { ReferencePlate } from "./figures/ReferencePlate";
+import { RequestTrace } from "./RequestTrace";
 
 export function Hero() {
   return (
@@ -15,7 +15,7 @@ export function Hero() {
           <div className="lg:col-span-6">
             <div className="flex items-center gap-3">
               <span className="h-px w-10 bg-accent/70" aria-hidden="true" />
-              <span className="eyebrow">Portfolio — 2026</span>
+              <span className="eyebrow">Cloud · DevOps · Security</span>
             </div>
 
             <h1 className="display mt-7">
@@ -25,20 +25,15 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="mt-8 max-w-[30rem] border-l border-accent/50 pl-4 font-mono text-[11.5px] uppercase leading-relaxed tracking-[0.14em] text-muted sm:text-[12px]">
-              Cloud infrastructure · DevOps
-              <br className="hidden sm:block" /> Cybersecurity · Applied machine learning
-            </p>
-
             <p className="lead mt-8 max-w-xl">{person.intro}</p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#work" className="btn btn-solid">
-                Explore work
+              <a href="#campusnotes" className="btn btn-solid">
+                Explore CampusNotes
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="#contact" className="btn btn-line">
-                Get in touch
+              <a href="#work" className="btn btn-line">
+                All projects
               </a>
             </div>
 
@@ -64,7 +59,7 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-6" data-reveal>
-            <ReferencePlate />
+            <RequestTrace />
           </div>
         </div>
       </div>

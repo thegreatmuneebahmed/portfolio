@@ -9,14 +9,14 @@ export const person = {
   github: "https://github.com/thegreatmuneebahmed",
   linkedin: "https://www.linkedin.com/in/syed-muneeb-ahmed9176/",
   intro:
-    "I build infrastructure that can be explained: segmented cloud networks, containerised services, and computer-vision pipelines trained on real geospatial data. The work starts with a boundary — what a system is allowed to reach — and ends with evidence that it behaves that way.",
+    "I build deployment and security labs around questions you can test. Can the web tier reach the database? What happens when a dependency goes down? My projects include the code and checks that answer both.",
 } as const;
 
 export const facts = [
   { label: "Based in", value: "Pakistan · UTC+5" },
   { label: "Education", value: "BS Computer Science, FAST-NUCES (Batch 2022)" },
-  { label: "Focus", value: "Cloud infrastructure, container platforms, applied computer vision" },
-  { label: "Working files", value: "GitHub · LinkedIn" },
+  { label: "Focus", value: "Cloud infrastructure, CI/CD, defensive security" },
+  { label: "Open to", value: "Junior cloud, DevOps and security roles" },
 ] as const;
 
 export const expertise = [

@@ -8,35 +8,24 @@ export function About() {
         <SectionHead
           index="01"
           label="About"
-          title="Infrastructure is a set of boundaries someone chose."
+          title="Cloud, DevOps and security"
         />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8 lg:col-start-4">
             <div className="max-w-2xl space-y-5 text-[0.975rem] leading-[1.8] text-muted">
               <p>
-                My work sits where infrastructure meets the systems running on it: cloud networks with
-                explicit trust boundaries, containers organised by tier rather than convenience, and
-                vision models whose outputs can be inspected instead of trusted.
+                I’m based in Islamabad and open to junior cloud, DevOps and security roles. I build
+                with Terraform, Docker and GitHub Actions, then test the behavior I’d need to explain
+                during an interview or a handoff.
               </p>
               <p>
-                I studied computer science at FAST-NUCES, where the final-year project measured
-                rooftop solar adoption across Hayatabad, Peshawar from five annual satellite
-                snapshots — 1,275 annotated patches, three segmentation architectures, and a Flask and
-                React interface for comparing a tile with its predicted mask. That project taught me
-                more about evaluation discipline than any benchmark did.
-              </p>
-              <p>
-                Since then the focus has stayed on the platform side: Terraform-defined AWS networks,
-                Docker and Kubernetes isolation, and the unglamorous verification work that decides
-                whether a system behaves the way its diagram claims.
+                I studied computer science at FAST-NUCES. My team’s solar-mapping research gave me
+                practice with data quality and evaluation. The projects below show how I apply the
+                same care to infrastructure, deployment and defensive security.
               </p>
             </div>
 
-            <p className="mt-9 max-w-2xl border-l border-accent/50 pl-5 font-serif text-[1.35rem] italic leading-[1.45] text-ice">
-              Most of the difficulty is not in starting services. It is in deciding what is allowed to
-              talk to them, and proving that the decision holds.
-            </p>
           </div>
         </div>
 

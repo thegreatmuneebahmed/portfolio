@@ -1,170 +1,118 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Mail, Menu, Moon, Sun, Terminal, X } from "lucide-react";
 import { person } from "../data/profile";
-import { useActiveSection } from "../lib/hooks";
 
-const SECTIONS = [
-  { id: "about", label: "About", index: "01" },
-  { id: "expertise", label: "Expertise", index: "02" },
-  { id: "work", label: "Work", index: "03" },
-  { id: "approach", label: "Approach", index: "04" },
-  { id: "contact", label: "Contact", index: "05" },
+const NAV_ITEMS = [
+  { id: "projects", label: "Systems" },
+  { id: "architecture", label: "Architecture" },
+  { id: "credentials", label: "Credentials" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
-const SECTION_IDS = SECTIONS.map((section) => section.id);
-
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") return "dark";
     return window.localStorage.getItem("sma-theme") === "light" ? "light" : "dark";
   });
-  const active = useActiveSection(SECTION_IDS);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     window.localStorage.setItem("sma-theme", theme);
   }, [theme]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled ? "border-b border-line bg-ink/92 backdrop-blur-md" : "border-b border-transparent"
-        }`}
-      >
-        <div className="wrap flex h-16 items-center justify-between gap-6 md:h-[72px]">
-          <a href="#top" className="group flex items-baseline gap-3" aria-label="Syed Muneeb Ahmed — back to top">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-accent-soft">SMA</span>
-            <span className="hidden h-3 w-px bg-line-strong sm:block" aria-hidden="true" />
-            <span className="hidden text-[12.5px] tracking-[-0.01em] text-muted transition-colors group-hover:text-paper sm:block">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg)_86%,transparent)] backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href="#top" className="flex items-center gap-2.5">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-panel)] text-[var(--color-emerald)]">
+            <Terminal className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="leading-tight">
+            <span className="block font-[var(--font-display)] text-sm font-semibold text-[var(--color-fg)]">
               {person.name}
             </span>
+            <span className="hidden items-center gap-1.5 font-mono text-[10px] text-[var(--color-emerald-soft)] sm:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
+              OPEN TO ROLES · {person.timezone}
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="text-sm font-medium text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-panel)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-emerald)] hover:text-[var(--color-fg)]"
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <a
+            href={`mailto:${person.email}`}
+            className="hidden items-center gap-1.5 rounded-lg bg-[var(--color-emerald)] px-3.5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 sm:inline-flex"
+          >
+            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+            Email Me
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-            {SECTIONS.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                aria-current={active === section.id ? "true" : undefined}
-                className={`group relative flex items-baseline gap-1.5 py-2 text-[12.5px] transition-colors ${
-                  active === section.id ? "text-paper" : "text-muted hover:text-paper"
-                }`}
-              >
-                <span className="font-mono text-[9px] text-faint">{section.index}</span>
-                {section.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-px h-px origin-left bg-accent-soft transition-transform duration-300 ${
-                    active === section.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                  }`}
-                />
-              </a>
-            ))}
-          </nav>
+          <a
+            href={person.github}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="hidden items-center gap-1 rounded-lg border border-[var(--color-border-strong)] px-3 py-2 text-xs font-medium text-[var(--color-fg)] transition-colors hover:border-[var(--color-emerald)] lg:inline-flex"
+          >
+            GitHub
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
-              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              title={theme === "dark" ? "Light mode" : "Dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center border border-line-strong text-muted transition-colors hover:border-accent-soft hover:text-paper"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-            </button>
-            <a
-              href={`mailto:${person.email}`}
-              className="hidden items-center gap-1.5 px-2 text-[12.5px] text-muted transition-colors hover:text-paper lg:inline-flex"
-            >
-              Email
-            </a>
-            <a
-              href={person.github}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hidden items-center gap-1.5 text-[12.5px] text-muted transition-colors hover:text-paper sm:inline-flex"
-            >
-              GitHub
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={open}
-              className="ml-2 inline-flex h-9 w-9 items-center justify-center border border-line-strong text-paper md:hidden"
-            >
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-border-strong)] text-[var(--color-fg)] md:hidden"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
-      </header>
+      </div>
 
       {open ? (
-        <div className="fixed inset-0 z-[70] bg-ink md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div className="wrap flex h-16 items-center justify-between">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-accent-soft">SMA</span>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="inline-flex h-9 w-9 items-center justify-center border border-line-strong text-paper"
-            >
-              <X className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-
-          <nav aria-label="Mobile" className="wrap mt-6 flex flex-col">
-            {SECTIONS.map((section) => (
+        <div className="border-t border-[var(--color-border)] bg-[var(--color-panel)] px-4 py-4 md:hidden">
+          <div className="flex flex-col gap-3">
+            {NAV_ITEMS.map((item) => (
               <a
-                key={section.id}
-                href={`#${section.id}`}
+                key={item.id}
+                href={`#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-line py-5"
+                className="py-1 text-sm font-medium text-[var(--color-fg)]"
               >
-                <span className="text-[1.6rem] tracking-[-0.03em] text-paper">{section.label}</span>
-                <span className="font-mono text-[10px] text-faint">{section.index}</span>
+                {item.label}
               </a>
             ))}
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[10.5px] tracking-[0.08em] text-muted">
-              <a href={person.github} target="_blank" rel="noreferrer noopener">
-                GITHUB ↗
-              </a>
-              <a href={person.linkedin} target="_blank" rel="noreferrer noopener">
-                LINKEDIN ↗
-              </a>
-            </div>
-          </nav>
+            <a
+              href={`mailto:${person.email}`}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--color-emerald)] px-4 py-2.5 text-xs font-semibold text-white"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              {person.email}
+            </a>
+          </div>
         </div>
       ) : null}
-    </>
+    </header>
   );
 }

@@ -1,43 +1,29 @@
-import { useEffect } from "react";
-import { About } from "./components/About";
-import { Contact } from "./components/Contact";
-import { Expertise } from "./components/Expertise";
+import { ArchitectureLab } from "./components/ArchitectureLab";
+import { ContactHub } from "./components/ContactHub";
+import { Credentials } from "./components/Credentials";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
-import { Philosophy } from "./components/Philosophy";
-import { ScrollProgress } from "./components/ScrollProgress";
-import { Work } from "./components/Work";
-import { useScrollReveal } from "./lib/hooks";
+import { ProjectsGrid } from "./components/ProjectsGrid";
 
 export default function App() {
-  useScrollReveal();
-
-  useEffect(() => {
-    const id = window.location.hash.replace("#", "");
-    if (!id) return;
-    const target = document.getElementById(id);
-    if (!target) return;
-    const frame = window.requestAnimationFrame(() => target.scrollIntoView());
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
   return (
-    <>
-      <a href="#main" className="skip-link">
-        Skip to content
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--color-emerald)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to main content
       </a>
-      <ScrollProgress />
       <Nav />
       <main id="main">
         <Hero />
-        <About />
-        <Expertise />
-        <Work />
-        <Philosophy />
-        <Contact />
+        <ProjectsGrid />
+        <ArchitectureLab />
+        <Credentials />
+        <ContactHub />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

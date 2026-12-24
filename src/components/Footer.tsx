@@ -2,28 +2,20 @@ import { person } from "../data/profile";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line py-10">
-      <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:items-end">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-panel)] py-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[var(--color-muted)] sm:flex-row sm:px-6">
         <div>
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-[11px] tracking-[0.18em] text-accent-soft">SMA</span>
-            <span className="h-3 w-px bg-line-strong" aria-hidden="true" />
-            <span className="text-[12.5px] text-muted">{person.name}</span>
-          </div>
-          <p className="mt-3 max-w-xs text-[11.5px] leading-relaxed text-faint">
-            Infrastructure, container systems and applied computer vision.
-          </p>
+          © {new Date().getFullYear()} {person.name} · {person.location}
         </div>
-
-        <div className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-faint">
-          <p>Set in Inter Tight, Newsreader and IBM Plex Mono</p>
-          <p className="mt-1">React · TypeScript · Vite · Tailwind</p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.1em] text-faint sm:col-span-2 lg:col-span-1 lg:justify-end lg:gap-8">
-          <span>© {new Date().getFullYear()}</span>
-          <a href="#top" className="transition-colors hover:text-paper">
-            Back to top ↑
+        <div className="flex flex-wrap items-center gap-5 font-mono text-[11px]">
+          <a href={`mailto:${person.email}`} className="hover:text-[var(--color-emerald-soft)]">
+            {person.email}
+          </a>
+          <a href={person.github} target="_blank" rel="noreferrer noopener" className="hover:text-[var(--color-fg)]">
+            GitHub
+          </a>
+          <a href={person.linkedin} target="_blank" rel="noreferrer noopener" className="hover:text-[var(--color-fg)]">
+            LinkedIn
           </a>
         </div>
       </div>

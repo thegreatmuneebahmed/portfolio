@@ -1,7 +1,7 @@
 # Syed Muneeb Ahmed — portfolio
 
-A single-page portfolio built as an engineering document: hairline frames, blueprint cobalt, editorial
-typography, and one accurate diagram per project. No fabricated terminal output, metrics or demos.
+A single-page engineering portfolio with inspectable project evidence. The lead CampusNotes
+walkthrough illustrates request flow, isolation and outage recovery, with links to the runnable tests.
 
 **Live:** https://thegreatmuneebahmed.github.io/portfolio/
 
@@ -10,7 +10,7 @@ typography, and one accurate diagram per project. No fabricated terminal output,
 - React 19 + TypeScript, Vite 6
 - Tailwind CSS 4 (design tokens in `src/index.css`)
 - `lucide-react` for the four icons used
-- No animation library: reveals and scroll progress are CSS plus a small IntersectionObserver hook
+- CSS motion and lightweight scroll hooks, with reduced-motion support
 
 ## Commands
 
@@ -27,7 +27,7 @@ npm run preview    # serve the built output
 ```
 src/
   components/           sections and the shared section header
-  components/figures/   four hand-authored SVG diagrams
+  components/figures/   project architecture diagrams
   data/profile.ts       identity, domain lists, principles
   lib/hooks.ts          reveal, scroll progress, active section
 worker/index.js         static asset worker (SPA fallback to /)

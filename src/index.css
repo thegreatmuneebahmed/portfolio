@@ -296,6 +296,82 @@
     padding-block: clamp(3.25rem, 6vw, 5.5rem);
   }
 
+  .trace-panel {
+    min-width: 0;
+    border: 1px solid var(--color-line-strong);
+    background: radial-gradient(ellipse at top right, #101f3a, #090e19 61%);
+    padding: clamp(1rem, 3vw, 1.65rem);
+  }
+
+  .trace-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .trace-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block: 1.35rem 1rem;
+  }
+
+  .trace-controls button {
+    min-height: 2.5rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--color-line-strong);
+    background: #0a1321;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .trace-controls button:is(:hover, [aria-pressed="true"]) {
+    border-color: var(--color-accent-soft);
+    background: #172b51;
+    color: var(--color-paper);
+  }
+
+  .trace-flow {
+    display: grid;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .trace-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.45rem;
+    gap: 0.6rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--color-line);
+    background: #0c182b;
+    color: var(--color-paper);
+    font-size: 0.875rem;
+    animation: trace-enter 360ms var(--ease-out) both;
+  }
+
+  .trace-node:nth-child(2) { animation-delay: 60ms; }
+  .trace-node:nth-child(3) { animation-delay: 120ms; }
+  .trace-node-muted { border-style: dashed; background: #0b111e; color: var(--color-muted); }
+  .trace-step { color: var(--color-accent-soft); font-family: var(--font-mono); }
+  .trace-arrow { position: absolute; bottom: -0.72rem; right: 1rem; color: var(--color-accent-soft); }
+  .trace-result { min-height: 14.75rem; }
+  .trace-verdict { display: flex; gap: 0.55rem; align-items: center; color: var(--color-ice); font-size: 0.9rem; }
+  .trace-footer { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.65rem; color: var(--color-ice); font-size: 0.85rem; }
+
+  @keyframes trace-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trace-node, .flow-line { animation: none; }
+    .trace-controls button { transition: none; }
+  }
+
   .label-cell {
     font-family: var(--font-mono);
     font-size: 0.625rem;

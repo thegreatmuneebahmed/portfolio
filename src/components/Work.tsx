@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { SectionHead } from "./SectionHead";
 import { SolarPipeline } from "./figures/SolarPipeline";
-import { NetworkIsolation } from "./figures/NetworkIsolation";
 import { VpcTopology } from "./figures/VpcTopology";
 
 const SOLAR_REPO = "https://github.com/thegreatmuneebahmed/fyp-solar-sensing";
 const BOOTCAMP_REPO = "https://github.com/thegreatmuneebahmed/bootcamp-lab";
+const CAMPUS_REPO = "https://github.com/thegreatmuneebahmed/campusnotes";
 const AWS_REPO = "https://github.com/thegreatmuneebahmed/aws-three-tier-devops-lab";
 const AFTERSHOCK_REPO = "https://github.com/thegreatmuneebahmed/aftershock";
 
@@ -254,126 +254,39 @@ function SolarProject() {
   );
 }
 
-/* ── 02 · CampusNotes ───────────────────────────────────────── */
-
 function CampusNotesProject() {
   return (
     <article className="project-block" id="campusnotes">
-      <ProjectMeta index="03" context="Container systems · coursework" year="2025" />
-
-      <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-5">
-          <h3 className="project-title">CampusNotes</h3>
-          <p className="mt-4 text-[0.975rem] leading-relaxed text-muted">
-            A notes application split into five services across three isolated Docker networks, then
-            migrated onto Kubernetes.
+      <ProjectMeta index="01" context="Featured project · container systems" year="2026" repo={CAMPUS_REPO} />
+      <h3 className="project-title mt-8">CampusNotes</h3>
+      <p className="lead mt-4 max-w-3xl">
+        A five-service notes app with a test that takes MongoDB offline, checks what fails, and proves a saved note survives recovery.
+      </p>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <Field label="Architecture">
+          <p>
+            Two Nginx interfaces reach the API and stats services on an internal app network.
+            Only the API joins the separate data network. MongoDB has no host port, and the admin proxy accepts reads only.
           </p>
-
-          <div className="mt-8 space-y-6">
-            <p className="prose-body">
-              A single-container demo proves nothing about service boundaries. The requirement here
-              was a system where the frontend, admin surface, API, statistics worker and database each
-              had a defined network position — and where a compromise in one tier could not reach
-              another directly.
-            </p>
-            <p className="border-l border-accent/50 pl-4 font-serif text-[1.15rem] italic leading-snug text-ice">
-              In Compose, isolation is not a policy you remember to apply. It is which network you
-              attached the container to.
-            </p>
-          </div>
-
-          <div className="mt-9 grid gap-8 sm:grid-cols-2">
-            <Field label="Decisions">
-              <Decisions
-                items={[
-                  "One network per trust level rather than one flat network.",
-                  "The database never attaches to public_net; the API is the only path to state.",
-                  "A StatefulSet for MongoDB in the cluster lab, so identity and storage follow the pod.",
-                  "Minikube named explicitly — a single-node cluster, not production HA.",
-                ]}
-              />
-            </Field>
-            <Field label="Challenges">
-              <p>
-                Compose DNS resolution and published ports are easy to conflate; debugging meant
-                inspecting networks rather than reading logs. Moving to manifests exposed how much
-                Compose had been doing implicitly.
-              </p>
-            </Field>
-          </div>
-        </div>
-
-        <div className="min-w-0 lg:col-span-7">
-          <NetworkIsolation />
-
-          <div className="mt-6 grid gap-8 sm:grid-cols-3">
-            {[
-              {
-                name: "public_net",
-                body: "Frontend and admin only. The single tier with published host ports.",
-              },
-              {
-                name: "app_net",
-                body: "API and statistics worker. Resolvable by service name, unreachable from outside.",
-              },
-              {
-                name: "db_net",
-                body: "MongoDB and its named volume. No other service joins this network.",
-              },
-            ].map((network) => (
-              <div key={network.name} className="border-t border-line pt-3.5">
-                <h4 className="font-mono text-[11.5px] tracking-[0.06em] text-accent-soft">
-                  {network.name}
-                </h4>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{network.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-        <Field label="Implementation">
-          <Bullets
-            items={[
-              "Five services: frontend, admin, api, stats and mongo, with Nginx serving the frontend and proxying API traffic.",
-              "Node.js and Express over MongoDB, configured through environment variables kept out of version control.",
-              "User-defined bridge networks so service-name DNS resolves only within a shared network.",
-              "Kubernetes migration: Deployments for stateless services, a headless Service and a StatefulSet for the database.",
-              "Storage labs covering named volumes that survive container recreation.",
-            ]}
-          />
         </Field>
-        <div className="space-y-8">
-          <div>
-            <h4 className="label-cell">Stack</h4>
-            <div className="mt-3">
-              <Stack
-                items={[
-                  "Docker",
-                  "Compose",
-                  "Kubernetes",
-                  "Minikube",
-                  "Node.js",
-                  "Express",
-                  "MongoDB",
-                  "Nginx",
-                ]}
-              />
-            </div>
-          </div>
-          <Limits>
-            Academic and local scope: single-host Compose and a single-node Minikube cluster, with no
-            cloud load balancer, TLS termination or backup strategy. The source lives in a private
-            coursework archive and is not published.
-          </Limits>
-        </div>
+        <Field label="What the pipeline checks">
+          <Bullets items={[
+            "Valid notes persist and invalid input is rejected.",
+            "The stats service cannot reach the database directly.",
+            "Stopping MongoDB keeps API liveness up and returns HTTP 503 for readiness.",
+            "Readiness recovers and the saved note is still readable after MongoDB restarts.",
+          ]} />
+        </Field>
       </div>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a className="btn btn-solid" href={CAMPUS_REPO + "/actions"}>View CI runs <ArrowUpRight size={15} aria-hidden="true" /></a>
+        <a className="btn btn-line" href={CAMPUS_REPO + "/blob/main/scripts/verify.mjs"}>Read the integration test</a>
+        <a className="btn btn-line" href={CAMPUS_REPO + "#architecture"}>Architecture and local setup</a>
+      </div>
+      <p className="mt-5 text-sm text-muted">Evolved from coursework into a standalone, single-node Compose lab.</p>
     </article>
   );
 }
-
-/* ── 03 · Bootcamp Lab ──────────────────────────────────────── */
 
 const MODULES = [
   { index: "01", focus: "Linux fundamentals and a first container", status: "Complete" },
@@ -611,7 +524,7 @@ function VpcProject() {
 function DeploymentProject() {
   return (
     <article className="project-block" id="aws-devops-lab">
-      <ProjectMeta index="01" context="Cloud infrastructure · delivery lab" year="2026" repo={AWS_REPO} />
+      <ProjectMeta index="02" context="Cloud infrastructure · delivery lab" year="2026" repo={AWS_REPO} />
       <h3 className="project-title mt-8">AWS three-tier deployment lab</h3>
       <p className="prose-body mt-4 max-w-3xl">
         A Flask service and PostgreSQL database behind Nginx locally, with Terraform definitions for an AWS
@@ -639,7 +552,7 @@ function DeploymentProject() {
 function AftershockProject() {
   return (
     <article className="project-block" id="aftershock">
-      <ProjectMeta index="02" context="Infrastructure security · CI policy" year="2026" repo={AFTERSHOCK_REPO} />
+      <ProjectMeta index="03" context="Infrastructure security · CI policy" year="2026" repo={AFTERSHOCK_REPO} />
       <h3 className="project-title mt-8">Aftershock</h3>
       <p className="prose-body mt-4 max-w-3xl">
         An offline Terraform plan analyzer that flags exposure, permission risks and destructive changes
@@ -669,9 +582,9 @@ export function Work() {
         />
 
         <div className="mt-14">
+          <CampusNotesProject />
           <DeploymentProject />
           <AftershockProject />
-          <CampusNotesProject />
           <VpcProject />
           <BootcampProject />
           <SolarProject />

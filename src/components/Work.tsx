@@ -9,6 +9,7 @@ const BOOTCAMP_REPO = "https://github.com/thegreatmuneebahmed/bootcamp-lab";
 const CAMPUS_REPO = "https://github.com/thegreatmuneebahmed/campusnotes";
 const AWS_REPO = "https://github.com/thegreatmuneebahmed/aws-three-tier-devops-lab";
 const AFTERSHOCK_REPO = "https://github.com/thegreatmuneebahmed/aftershock";
+const OPPBRIDGE_REPO = "https://github.com/thegreatmuneebahmed/oppbridge";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -570,6 +571,34 @@ function AftershockProject() {
   );
 }
 
+function OppBridgeProject() {
+  return (
+    <article className="project-block" id="oppbridge">
+      <ProjectMeta index="04" context="Social impact · full-stack security" year="2026" repo={OPPBRIDGE_REPO} />
+      <h3 className="project-title mt-8">OppBridge — Student Opportunity &amp; Scam Shield</h3>
+      <p className="prose-body mt-4 max-w-3xl">
+        A zero-dependency Python and SQLite web application helping students discover verified free scholarships
+        and certifications while flagging phishing and fake-fee scholarship links before they enter personal data.
+      </p>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <Field label="Security &amp; architecture">
+          <Bullets items={[
+            "Salted PBKDF2-HMAC-SHA256 authentication and HMAC-SHA256 bearer tokens with student vs. moderator RBAC.",
+            "Deterministic URL scam analyzer flagging HTTP-only links, raw IPs, high-abuse TLDs, and lookalike scholarship domains.",
+            "Non-root Dockerfile, parameterized SQLite persistence, and GitHub Actions CI integration tests.",
+          ]} />
+        </Field>
+        <Field label="Impact &amp; verification">
+          <p>Tracks verified opportunities, links scanned, and high-risk scams flagged through a live /api/impact endpoint with automated auth/RBAC tests.</p>
+          <a className="link-underline text-accent-soft" href={OPPBRIDGE_REPO + "#readme"}>
+            Source code, security model and CI tests
+          </a>
+        </Field>
+      </div>
+    </article>
+  );
+}
+
 export function Work() {
   return (
     <section id="work" className="border-t border-line py-20 sm:py-24">
@@ -578,13 +607,14 @@ export function Work() {
           index="03"
           label="Selected work"
           title="Selected engineering projects"
-          intro="Cloud infrastructure, security tooling, container networking and applied research. Each project includes its scope and supporting evidence."
+          intro="Cloud infrastructure, security tooling, container networking, social-impact software and applied research. Each project includes its scope and supporting evidence."
         />
 
         <div className="mt-14">
           <CampusNotesProject />
           <DeploymentProject />
           <AftershockProject />
+          <OppBridgeProject />
           <VpcProject />
           <BootcampProject />
           <SolarProject />

@@ -3,9 +3,10 @@ export const person = {
   firstLine: "Syed Muneeb",
   secondLine: "Ahmed",
   positioning:
-    "Cloud infrastructure · DevOps · Cybersecurity · Applied machine learning",
-  location: "Pakistan",
+    "Cloud infrastructure · DevOps · DevSecOps · Cybersecurity · Applied AI",
+  location: "Islamabad, Pakistan",
   timezone: "UTC+5",
+  email: "muneebahmed7class@gmail.com",
   github: "https://github.com/thegreatmuneebahmed",
   linkedin: "https://www.linkedin.com/in/syed-muneeb-ahmed9176/",
   intro:

@@ -39,6 +39,12 @@ export function Hero() {
 
             <div className="mt-11 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-line pt-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">
               <a
+                href={`mailto:${person.email}`}
+                className="transition-colors hover:text-paper"
+              >
+                {person.email}
+              </a>
+              <a
                 href={person.github}
                 target="_blank"
                 rel="noreferrer noopener"

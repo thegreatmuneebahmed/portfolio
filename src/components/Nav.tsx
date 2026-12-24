@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { person } from "../data/profile";
 import { useActiveSection } from "../lib/hooks";
 
@@ -16,7 +16,16 @@ const SECTION_IDS = SECTIONS.map((section) => section.id);
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    return window.localStorage.getItem("sma-theme") === "light" ? "light" : "dark";
+  });
   const active = useActiveSection(SECTION_IDS);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("sma-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -78,6 +87,25 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+              aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+              className="inline-flex h-8 w-8 items-center justify-center border border-line-strong text-muted transition-colors hover:border-accent-soft hover:text-paper"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+            </button>
+            <a
+              href={`mailto:${person.email}`}
+              className="hidden items-center gap-1.5 px-2 text-[12.5px] text-muted transition-colors hover:text-paper lg:inline-flex"
+            >
+              Email
+            </a>
             <a
               href={person.github}
               target="_blank"

@@ -7,6 +7,8 @@ import { VpcTopology } from "./figures/VpcTopology";
 
 const SOLAR_REPO = "https://github.com/thegreatmuneebahmed/fyp-solar-sensing";
 const BOOTCAMP_REPO = "https://github.com/thegreatmuneebahmed/bootcamp-lab";
+const AWS_REPO = "https://github.com/thegreatmuneebahmed/aws-three-tier-devops-lab";
+const AFTERSHOCK_REPO = "https://github.com/thegreatmuneebahmed/aftershock";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -121,7 +123,7 @@ function SolarProject() {
   return (
     <article className="project-block" id="solar">
       <ProjectMeta
-        index="01"
+        index="06"
         context="Applied research · final year project"
         year="2024 — 2025"
         repo={SOLAR_REPO}
@@ -257,7 +259,7 @@ function SolarProject() {
 function CampusNotesProject() {
   return (
     <article className="project-block" id="campusnotes">
-      <ProjectMeta index="02" context="Container systems · coursework" year="2025" />
+      <ProjectMeta index="03" context="Container systems · coursework" year="2025" />
 
       <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
@@ -387,7 +389,7 @@ function BootcampProject() {
   return (
     <article className="project-block" id="bootcamp">
       <ProjectMeta
-        index="03"
+        index="05"
         context="Hands-on lab · self-directed"
         year="2025"
         repo={BOOTCAMP_REPO}
@@ -606,6 +608,55 @@ function VpcProject() {
   );
 }
 
+function DeploymentProject() {
+  return (
+    <article className="project-block" id="aws-devops-lab">
+      <ProjectMeta index="01" context="Cloud infrastructure · delivery lab" year="2026" repo={AWS_REPO} />
+      <h3 className="project-title mt-8">AWS three-tier deployment lab</h3>
+      <p className="prose-body mt-4 max-w-3xl">
+        A Flask service and PostgreSQL database behind Nginx locally, with Terraform definitions for an AWS
+        application load balancer, private ECS tasks and private RDS.
+      </p>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <Field label="Delivery and verification">
+          <Bullets items={[
+            "GitHub Actions checks Terraform and runs a Compose integration test through Ansible.",
+            "A Jenkins pipeline exercises the local deployment, health checks and container network isolation.",
+            "Three Flask unit tests and one mocked Terraform architecture test passed at the documented baseline.",
+          ]} />
+        </Field>
+        <Field label="Architecture and scope">
+          <p>The AWS topology is validated with a mocked plan. A separate LocalStack workflow exercises an S3 release manifest.</p>
+          <a className="link-underline text-accent-soft" href={AWS_REPO + "#architecture"}>
+            Architecture diagrams and reproducible commands
+          </a>
+        </Field>
+      </div>
+    </article>
+  );
+}
+
+function AftershockProject() {
+  return (
+    <article className="project-block" id="aftershock">
+      <ProjectMeta index="02" context="Infrastructure security · CI policy" year="2026" repo={AFTERSHOCK_REPO} />
+      <h3 className="project-title mt-8">Aftershock</h3>
+      <p className="prose-body mt-4 max-w-3xl">
+        An offline Terraform plan analyzer that flags exposure, permission risks and destructive changes
+        before they reach a deployment. It traces infrastructure dependencies and supports a configurable severity gate.
+      </p>
+      <div className="mt-8 grid gap-8 md:grid-cols-2">
+        <Field label="Engineering choices">
+          <p>The TypeScript tool analyzes plan JSON and runs offline. GitHub Actions can surface findings and gate a pull request.</p>
+        </Field>
+        <Field label="Demonstration">
+          <a className="link-underline text-accent-soft" href={AFTERSHOCK_REPO + "#readme"}>Usage, sample reports and CI instructions</a>
+        </Field>
+      </div>
+    </article>
+  );
+}
+
 export function Work() {
   return (
     <section id="work" className="border-t border-line py-20 sm:py-24">
@@ -613,15 +664,17 @@ export function Work() {
         <SectionHead
           index="03"
           label="Selected work"
-          title="Four systems, documented as they were built."
-          intro="Research, coursework and lab work — labelled as such. Each entry states its architecture, the decisions behind it, and where it stops."
+          title="Selected engineering projects"
+          intro="Cloud infrastructure, security tooling, container networking and applied research. Each project includes its scope and supporting evidence."
         />
 
         <div className="mt-14">
-          <SolarProject />
+          <DeploymentProject />
+          <AftershockProject />
           <CampusNotesProject />
-          <BootcampProject />
           <VpcProject />
+          <BootcampProject />
+          <SolarProject />
         </div>
       </div>
     </section>

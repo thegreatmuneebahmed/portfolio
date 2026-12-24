@@ -3,7 +3,7 @@
 A single-page portfolio built as an engineering document: hairline frames, blueprint cobalt, editorial
 typography, and one accurate diagram per project. No fabricated terminal output, metrics or demos.
 
-**Live:** https://syed-muneeb-ahmed-portfolio-jiyvtv.freebuff.site
+**Live:** https://thegreatmuneebahmed.github.io/portfolio/
 
 ## Stack
 
@@ -46,8 +46,10 @@ that do not exist.
 
 1. Edit content in `src/data/profile.ts` and `src/components/Work.tsx`.
 2. `npm run build` — typecheck and bundle must pass.
-3. Deploy with the Sites manifest: `deploy.manifest.json` (entry `worker/index.js`, assets `./dist`).
-4. After a production deploy, confirm the environment is published and reload the URL.
+3. Open a pull request. Merges to main build and publish through the GitHub Pages workflow.
+4. Check the workflow and the public URL after release.
+
+Read [AGENTS.md](AGENTS.md), [STATUS.md](STATUS.md) and [CHANGELOG.md](CHANGELOG.md) for the shared Codex and Antigravity workflow. The original Worker manifest remains available for the previous hosting target.
 
 If the domain changes, update the canonical URL, Open Graph and Twitter image URLs in `index.html`,
 then rebuild and redeploy.
